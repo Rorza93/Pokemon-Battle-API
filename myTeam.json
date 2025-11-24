@@ -1,0 +1,56 @@
+{
+    "game": "Let's Go Pikachu/Eevee",
+    "turn_state": "normal", 
+
+    "active_pokemon": {
+        "id": "3"
+    },
+
+    "team": [
+    {
+        "name": "Growlithe",
+        "id": "1",
+        "moves": ["Flamethrower", "Flare Blitz", "Rest", "Crunch"],
+        "HP": 311,
+        "Attack": 281,
+        "Defense": 254,
+        "Speed": 271,
+        "Sp. Def": 263,
+        "Sp. Atk": 272,
+        "remaining hp": 153
+    },
+    {
+        "name": "Pidgeot",
+        "id": "2",
+        "moves": ["Sand Attack", "Wing Attack", "Mirror Move", "Razor Wind"],
+        "HP": 161,
+        "Attack": 137,
+        "Defense": 101,
+        "Speed": 128,
+        "Sp. Def": 94,
+        "Sp. Atk": 98,
+        "remaining hp": 161
+    },
+    {
+        "name": "Pikachu",
+        "id": "3",
+        "moves": ["Splishy Splash", "Double Kick", "Zippy Zap", "Floaty Fall"],
+        "HP": 133,
+        "Attack": 137,
+        "Defense": 90,
+        "Speed": 176,
+        "Sp. Def": 97,
+        "Sp. Atk": 147,
+        "remaining hp": 53
+    }
+    
+  ],
+
+  "opponent": {
+    "trainer name": "Bird Keeper Seymour",
+    "pokemon name": "Dodrio",
+    "level": 75
+  },
+
+  "output": "JSON"
+}

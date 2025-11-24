@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokémon Battle JSON GUI</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    textarea { width: 100%; height: 250px; font-family: monospace; }
+    pre { background: #111; color: #0f0; padding: 10px; white-space: pre-wrap; }
+    .row { display: flex; gap: 20px; }
+    .col { flex: 1; }
+    button { padding: 8px 16px; margin-top: 8px; }
+    .error { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Pokémon Battle JSON Editor</h1>
+
+  <div class="row">
+    <div class="col">
+      <h2>Request JSON</h2>
+      <textarea id="jsonInput"></textarea>
+      <div id="errorMsg" class="error"></div>
+      <button id="sendBtn">Send to API</button>
+    </div>
+    <div class="col">
+      <h2>API Response</h2>
+      <pre id="responseOutput">{}</pre>
+    </div>
+  </div>
+
+  <script>
+    // Default example JSON to start with
+    const defaultJson = {
+      "team": [
+        {
+          "name": "Growlithe",
+          "level": "50",
+          "moves": ["Flamethrower", "Flare Blitz", "Rest", "Crunch"]
+        },
+        {
+          "name": "Pidgeot",
+          "level": "22",
+          "moves": ["Sand Attack", "Wing Attack", "Mirror Move", "Razor Wind"]
+        },
+        {
+          "name": "Pikachu",
+          "level": "33",
+          "moves": ["Splishy Splash", "Double Kick", "Zippy Zap", "Floaty Fall"]
+        }
+      ],
+      "opponent": {
+        "pokemon name": "Dodrio",
+        "level": 75
+      },
+      "output": "JSON"
+    };
+
+    const jsonInput = document.getElementById('jsonInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const responseOutput = document.getElementById('responseOutput');
+    const errorMsg = document.getElementById('errorMsg');
+
+    // Populate with default JSON
+    jsonInput.value = JSON.stringify(defaultJson, null, 2);
+
+    // Send JSON to API
+    sendBtn.addEventListener('click', async () => {
+      errorMsg.textContent = "";
+
+      let payload;
+      try {
+        payload = JSON.parse(jsonInput.value);
+      } catch (err) {
+        errorMsg.textContent = "Invalid JSON: " + err.message;
+        return;
+      }
+
+      try {
+        const res = await fetch("/battle", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        responseOutput.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        responseOutput.textContent = JSON.stringify({ error: err.message }, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>
